@@ -34,6 +34,7 @@ TERMS = {
     "monthly_fee": "$29",
     "payout_days": "1 business day",
     "file_deadline": "2 business days",
+    "file_before_closing": "3 business days before the scheduled closing",
     "notice_days": "10 days",
     "eo_minimum": "$500,000 per claim",
     "fee_change_notice": "30 days",
@@ -117,24 +118,40 @@ P2 = f"""
 </ul>
 
 <h2>4. The Brokerage's obligations</h2>
-<p>The Brokerage will: register the Agent's license and supervise as Chapter 475 requires; maintain escrow accounts and
-handle trust funds in compliance with s. 475.25(1)(k), Florida Statutes, and Rule 61J2-14, F.A.C.; provide the
-brokerage email alias, shared drive, templates, signage, and lockboxes covered by the monthly fee; provide the listing
-marketing package
-described in Exhibit A for the Agent's listings; make the Broker reasonably available for contract and compliance
-questions; provide training sessions as scheduled; and disburse compensation as provided in Exhibit A.</p>
+<p>The Brokerage will: register the Agent's license and supervise as Chapter 475 requires; maintain escrow accounts
+and handle trust funds in compliance with s. 475.25(1)(k), Florida Statutes, and Rule 61J2-14, F.A.C.; provide the
+brokerage email alias, shared drive, templates, and broker file review covered by the monthly fee; produce the
+listing media package described in Exhibit A for listings taken in the Brokerage's name; make the Broker reasonably
+available for contract and compliance questions; provide training sessions as scheduled; review each complete
+transaction file; and, on a complete file, issue a commission disbursement authorization as provided in Section 5
+and Exhibit A.</p>
 
 <h2>5. Compensation</h2>
 <p>Compensation is set out in <b>Exhibit A</b>, which is part of this Agreement. In summary, the Agent receives
 {TERMS['split']} of the commission earned on the Agent's transactions, and the Brokerage charges
 {TERMS['transaction_fee']} per closed transaction and {TERMS['monthly_fee']} per month.</p>
-<p><b>Earning and payment.</b> A commission is earned only when the transaction closes and the Brokerage actually
-receives the funds. The Brokerage disburses the Agent's share within {TERMS['payout_days']} of receipt, by direct
-deposit, with a statement showing the calculation.</p>
+<p><b>Earning.</b> A commission is earned only when the transaction closes and the commission is actually paid by
+the closing agent. Nothing in this Agreement entitles the Agent to payment on a transaction that does not close.</p>
+<p><b>File first.</b> The Agent must upload the complete transaction file to the Brokerage's SharePoint no later
+than {TERMS['file_before_closing']}, including the executed contract and all addenda, disclosures, the escrow
+receipt, inspection and repair documentation, any written referral or co-broke agreement, and the listing or
+commission agreement establishing the commission claimed. The Broker reviews the file and may require missing
+documents before proceeding.</p>
+<p><b>Payment by disbursement authorization.</b> On a complete file, the Broker will sign and deliver a commission
+disbursement authorization to the closing agent directing that, at closing, the Agent's share be paid
+<b>directly to the Agent</b> and the {TERMS['transaction_fee']} transaction fee be paid by separate instrument to
+the Brokerage, both from the commission shown on the closing statement. Under s. 475.42(1)(d), Florida Statutes, a
+sales associate may collect compensation in connection with a real estate transaction only with the express consent
+of their employer; the signed disbursement authorization constitutes that consent, and no such consent exists for a
+transaction on which the Broker has not issued one.</p>
+<p><b>If the closing agent will not disburse to a licensee.</b> Where a closing agent declines to pay a licensee
+directly, the commission is paid to the Brokerage, which will remit the Agent's share less the transaction fee
+within {TERMS['payout_days']} of the funds clearing, with a statement showing the calculation.</p>
 <p><b>Splits and referrals.</b> Co-brokerage splits, referral fees, and team splits agreed in writing before closing are
 applied before the transaction fee.</p>
-<p><b>Disputes.</b> If a client, cooperating brokerage, or closing agent disputes a commission, the Brokerage may hold
-the disputed portion until the dispute is resolved, and will keep the Agent informed in writing.</p>
+<p><b>Disputes.</b> If a client, cooperating brokerage, or closing agent disputes a commission, the Brokerage may
+direct the disputed portion to be held by the closing or escrow agent, or may hold it, until the dispute is
+resolved, and will keep the Agent informed in writing.</p>
 <p><b>No draws or advances.</b> The Brokerage does not advance commissions and does not guarantee any level of income.</p>
 <p><b>Changes.</b> The Brokerage may amend Exhibit A on {TERMS['fee_change_notice']} written notice. Transactions under
 contract when notice is given close on the prior schedule. If the Agent does not accept the change, the Agent may
@@ -195,9 +212,9 @@ P4 = f"""
 <h2>10. Dispute resolution and governing law</h2>
 <p>Florida law governs this Agreement, and venue for any action is Hernando County, Florida. Before filing suit, the
 parties will attempt in good faith to resolve the dispute and will mediate with a Florida certified circuit civil
-mediator, splitting the mediator's fee. Commission disputes between licensees may also be submitted to the local
-Realtor association's arbitration process where both parties are members. The prevailing party in any action to enforce
-this Agreement is entitled to reasonable attorney's fees and costs.</p>
+mediator, splitting the mediator's fee. Commission disputes between licensees may also go to the local Realtor
+association's arbitration process where both parties are members. The prevailing party in any action to enforce this
+Agreement is entitled to reasonable attorney's fees and costs.</p>
 
 <h2>11. Notices</h2>
 <p>Notices must be in writing and are effective when sent to the email addresses in this Agreement, or when delivered by
@@ -205,9 +222,9 @@ hand or by a national overnight carrier to the addresses on file. Either party m
 
 <h2>12. General</h2>
 <p>This Agreement and Exhibit A are the entire agreement between the parties about the Agent's association with the
-Brokerage and replace any prior understanding. Except for Exhibit A, which may be amended as provided in Section 5, this
-Agreement may be amended only in a writing signed by both parties. The Brokerage's written policies are incorporated by
-reference and may be updated by the Brokerage; where a policy conflicts with this Agreement, this Agreement controls.
+Brokerage and replace any prior understanding. Except for Exhibit A, which may be amended under Section 5, this
+Agreement may be amended only in a writing signed by both parties. The Brokerage's written policies are incorporated
+by reference and may be updated; where a policy conflicts with this Agreement, this Agreement controls.
 If any provision is unenforceable, the rest stays in force. The Agent may not assign this Agreement. Sections 2, 6, 7,
 9, 10, and 12 survive termination. This Agreement may be signed in counterparts and delivered electronically;
 electronic signatures are valid under the federal E-SIGN Act and s. 668.50, Florida Statutes. Nothing in this Agreement
@@ -217,6 +234,7 @@ waives any right or obligation under Chapter 475, Florida Statutes.</p>
 <table class="tbl">
   <tr><td style="width:.4in" class="c">{cb()}</td><td>I have read this Agreement and Exhibit A, and I understand that I am an <b>independent contractor</b>, that no taxes will be withheld, and that I will receive a Form 1099-NEC.</td></tr>
   <tr><td class="c">{cb()}</td><td>I agree to perform <b>for remuneration solely by way of commission</b>, and I understand the Brokerage does not carry workers' compensation coverage for me.</td></tr>
+  <tr><td class="c">{cb()}</td><td>I understand my commission is paid to me by the <b>closing agent at closing</b>, only under a <b>disbursement authorization</b> the Broker signs after reviewing a complete transaction file uploaded {TERMS['file_before_closing']}.</td></tr>
   <tr><td class="c">{cb()}</td><td>I understand the Brokerage does <b>not</b> provide errors and omissions insurance, and that I must carry at least {TERMS['eo_minimum']} and file a certificate before my first transaction.</td></tr>
   <tr><td class="c">{cb()}</td><td>I understand I may not act for the Brokerage until my license is <b>active with the DBPR</b> under this Brokerage.</td></tr>
 </table>
@@ -246,21 +264,21 @@ P5 = f"""
 <table class="tbl">
   <tr class="hd"><td style="width:2.1in">Item</td><td style="width:1.5in">Amount</td><td>Terms</td></tr>
   <tr><td><b>Commission split</b></td><td>{TERMS['split']} to the Agent</td><td>Of the commission the Brokerage receives on the Agent's transaction, after any written co-broke, referral, or team split.</td></tr>
-  <tr><td><b>Transaction fee</b></td><td>{TERMS['transaction_fee']}</td><td>Per closed transaction, each side. Deducted at disbursement.</td></tr>
-  <tr><td><b>Monthly fee</b></td><td>{TERMS['monthly_fee']} per month</td><td>Billed on the 1st. Covers the brokerage email alias, shared drive and templates, signage and lockbox use, and broker file review. Not prorated for a partial first month.</td></tr>
+  <tr><td><b>Transaction fee</b></td><td>{TERMS['transaction_fee']}</td><td>Per closed transaction, each side. Paid to the Brokerage by the closing agent at closing under the Broker's disbursement authorization.</td></tr>
+  <tr><td><b>Monthly fee</b></td><td>{TERMS['monthly_fee']} per month</td><td>Billed on the 1st. Covers the brokerage email alias, shared drive and templates, broker file review, and the Agent's page on the Brokerage website. Not prorated for a partial first month.</td></tr>
   <tr><td><b>Desk fee</b></td><td>$0</td><td>None now, and none when a physical office opens.</td></tr>
   <tr><td><b>Franchise or royalty</b></td><td>$0</td><td>The Brokerage is independent.</td></tr>
-  <tr><td><b>Signage and lockboxes</b></td><td>$0</td><td>Brokerage signage and electronic lockboxes provided for the Agent's listings.</td></tr>
-  <tr><td><b>Listing marketing package</b></td><td>Included</td><td>Professional photography, aerial photos and video, edited listing video, floor plan, printed flyers, and open house support, on listings taken in the Brokerage's name.</td></tr>
+  <tr><td><b>Listing media package</b></td><td>Included</td><td>On listings taken in the Brokerage's name: interior and exterior photography shot by the Brokerage and professionally edited; aerial stills and clips; a basic edited walkthrough video; a measured floor plan; listing copy, MLS entry and syndication; and a digital property flyer. The walkthrough is an edited tour, not a cinematic production.</td></tr>
+  <tr><td><b>Printing, signage, lockboxes, upgraded media</b></td><td>Brokerage cost + 10%</td><td>Printed flyers, yard signs, riders and post installation, electronic lockboxes, cinematic video, twilight photography, virtual staging, 3D tours, and direct mail are available through the Brokerage at the vendor invoice plus ten percent, on the Agent's account. The Agent may instead engage vendors directly at their own expense. The Brokerage does not advance these costs.</td></tr>
   <tr><td><b>Errors and omissions</b></td><td>Agent carries their own</td><td>Minimum {TERMS['eo_minimum']}. Certificate due before the first transaction.</td></tr>
   <tr><td><b>Personal transactions</b></td><td>Transaction fee applies</td><td>Property the Agent buys, sells, or leases for their own account runs through the Brokerage.</td></tr>
 </table>
 
 <h2>Worked example</h2>
-<p class="small">A $350,000 sale with the Agent on the listing side at a 2.5% listing fee. The Brokerage receives $8,750.
-The Agent's share is {TERMS['split']} of that, $8,750, less the {TERMS['transaction_fee']} transaction fee, for
-$8,351 disbursed within {TERMS['payout_days']} of the Brokerage receiving the funds. Over a year with twelve monthly
-fees, the Agent's total cost to the Brokerage on that single transaction is $399 plus $240.</p>
+<p class="small">A $350,000 sale with the Agent on the listing side at a 2.5% listing fee. The commission on that
+side is $8,750. On a complete file, the Broker's disbursement authorization directs the closing agent to pay the
+Agent $8,351 and to pay the Brokerage its {TERMS['transaction_fee']} transaction fee, both at closing. Over a year
+with twelve monthly fees, the Agent's total cost to the Brokerage on that single transaction is $399 plus $348.</p>
 
 <h2>Agreed</h2>
 <div class="sigwrap">
@@ -290,7 +308,7 @@ CSS = f"""{BASE_CSS}
 @page{{size:8.5in 11in;margin:0}}
 html,body{{width:8.5in;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact;overflow:visible}}
 body{{color:#1F2937;font-size:7.9pt;line-height:1.38}}
-.sheet{{position:relative;width:8.5in;height:11in;padding:.5in .6in .55in;display:flex;flex-direction:column;
+.sheet{{position:relative;width:8.5in;height:11in;padding:.5in .6in .47in;display:flex;flex-direction:column;
   page-break-after:always;overflow:hidden}}
 .sheet:last-child{{page-break-after:auto}}
 header{{display:flex;justify-content:space-between;align-items:flex-start;gap:.3in}}

@@ -36,25 +36,61 @@ TERMS = {
     # files a certificate before their first transaction.
     "eo": "Agent carries their own",
     "file_deadline": "2 business days",
-    "payout": "within 1 business day of the brokerage receiving the commission",
+    "file_before_closing": "3 business days before closing",
+    "payout": "by the closing agent at closing, under a disbursement authorization signed by the broker",
 }
+
+# What the brokerage funds on a listing, and what it does not. The honesty here
+# is the point: an agent who learns the limits after they promised a seller a
+# cinematic video has been set up to fail.
+MEDIA_INCLUDED = [
+    ("Interior and exterior photography",
+     "A full interior and exterior shoot, taken by the brokerage and sent to our editing partner for "
+     "post-production — exposure, color, and vertical correction. Delivered in MLS and social sizes within two "
+     "business days."),
+    ("Aerial photos and video",
+     "Drone stills and short clips showing the lot, the roofline, and how the home sits on its street, weather "
+     "and airspace permitting."),
+    ("A basic edited walkthrough video",
+     "A clean, honest tour of the home: shot on a stabilized camera, cut to length, titled, and scored. It is not "
+     "a cinematic production with a crew and a colorist — that is an add-on below."),
+    ("Measured floor plan",
+     "Room dimensions and total area, so a buyer can rule the house in or out before driving out."),
+    ("Listing copy, MLS entry, and syndication",
+     "Written and entered by the brokerage, then pushed through the MLS feed to Zillow, Realtor.com, Redfin, "
+     "Homes.com, and the rest."),
+    ("Digital property flyer",
+     "A designed PDF you can email, post, and print yourself at whatever quantity you want."),
+    ("Social cut-downs",
+     "Vertical versions of the video and the best stills, sized for your own channels."),
+]
+
+MEDIA_ADDONS = [
+    "Printed flyers and brochures",
+    "Yard sign, rider, and post installation",
+    "Electronic lockbox (Supra or equivalent)",
+    "Cinematic video production with a crew",
+    "Twilight photography",
+    "Virtual staging and 3D tours",
+    "Direct mail and door hangers",
+]
 
 BENEFITS = [
     ("You keep 100% of your commission",
      f"No split, no cap to chase, no graduated tiers. {TERMS['transaction_fee']} per closed transaction and "
      f"{TERMS['monthly_fee']} a month. That is the entire cost of hanging your license here."),
-    ("The listing marketing package, on your listings",
-     "Professional photography, aerial photos and video, an edited listing video, floor plan, printed flyers, "
-     "signage, and open house support. You win listings against agents who pay for every piece of that themselves."),
+    ("Listing media on every listing you take",
+     "Photography, aerial stills and video, an edited walkthrough video, a measured floor plan, listing copy, MLS "
+     "entry and syndication, and a digital flyer — all funded by the brokerage. Page 3 says exactly what each one "
+     "is and what costs extra, so you never promise a seller something we do not produce."),
     ("The broker answers his own phone",
-     "Contract questions go to the broker-owner directly and get an answer the same day. You are not routed to a "
-     "team lead, and you are not waiting until Monday."),
-    ("Your files and forms, organised",
-     "A shared drive with every template, checklist, and closed file, plus broker review on each one. Bring whatever "
-     "CRM you already like; we will not bill you for one you would not use."),
-    ("Training that is actually scheduled",
-     "Contract-to-close walkthroughs, pricing and CMA workshops, and lead conversion practice. Newly licensed "
-     "agents get the broker at their first listing appointment and first offer."),
+     "Contract questions go to the broker-owner directly, by phone, and get an answer the same day."),
+    ("Your files and forms, organized",
+     "A shared drive with every template, checklist, and closed file, plus broker review on each one. Bring "
+     "whatever CRM you already like — we do not bill you for software you would not use."),
+    ("Training that is on the calendar",
+     "Contract-to-close walkthroughs, pricing and CMA workshops, and lead conversion practice, at set dates. Newly "
+     "licensed agents get the broker at their first listing appointment and their first offer."),
     ("Business the property management side creates",
      "TrueNorth manages rentals across Hernando County. Those owners sell, buy, and refer, and that work goes to "
      "the agents in this brokerage."),
@@ -62,13 +98,13 @@ BENEFITS = [
 
 FEES = [
     ("Commission split", f"{TERMS['split']} to the agent", "Paid on every transaction, from the first one."),
-    ("Transaction fee", TERMS["transaction_fee"], "Per closed transaction, deducted from the commission at disbursement."),
-    ("Monthly fee", f"{TERMS['monthly_fee']} per month", "Your brokerage email alias, the shared drive and templates, signage and lockbox use, and broker file review."),
+    ("Transaction fee", TERMS["transaction_fee"], "Per closed transaction, paid to the brokerage by the closing agent at closing."),
+    ("Monthly fee", f"{TERMS['monthly_fee']} per month", "Your brokerage email alias, the shared drive and templates, broker file review, and your page on the website."),
     ("Desk fee", TERMS["desk_fee"], "The brokerage is virtual. No desk fee now, and none when the office opens."),
     ("Franchise or royalty fee", TERMS["franchise_fee"], "TrueNorth is independent. Nothing comes off the top."),
-    ("Sign and lockbox use", TERMS["sign_fee"], "Brokerage signage and electronic lockboxes are provided for your listings."),
     ("Errors and omissions coverage", TERMS["eo"], "You carry your own policy and file a certificate before your first transaction. The brokerage does not provide E&O."),
-    ("Listing marketing package", "Included", "Photography, aerial, video, floor plan, flyers, open house support."),
+    ("Listing media package", "Included", "Photography, aerial, edited walkthrough video, floor plan, listing copy, MLS entry and syndication, and a digital flyer. Detailed on page 3."),
+    ("Printing, signage, lockboxes, upgraded media", "Our cost + 10%", "Ordered through the brokerage at the vendor invoice plus ten percent. You may also hire any vendor directly and pay them yourself."),
 ]
 
 AGENT_PAYS = [
@@ -83,9 +119,10 @@ AGENT_PAYS = [
 GETTING_STARTED = [
     ("Send in this packet", "Agent information sheet, signed acknowledgment, signed independent contractor agreement, W-9, and a copy of your license."),
     ("Transfer your license at DBPR", "We submit the change of employer through DBPR online. Do not work a TrueNorth transaction until the transfer shows active — it is a misdemeanor under s. 475.42(1)(b), Fla. Stat."),
-    ("Move your association and MLS record", "Update your board and MLS profile to TrueNorth Brokerage Group so your listings publish under the right brokerage."),
+    ("Move your association and MLS record", "Update your board and MLS profile to TrueNorth Brokerage Group so listings publish under the right brokerage."),
     ("Set up your tools", "Your @truenorthpm.co email alias, access to the shared drive and templates, and Form Simplicity through your association for forms and e-signature."),
     ("Send your headshot and bio", "For the website agent page, your listing presentations, and your signature block."),
+    ("Learn the file and disbursement process", "How your SharePoint folder is organized and how the broker's disbursement authorization gets you paid at closing. See page 5."),
     ("Sit down with the broker", "Ninety minutes on contracts, our file standards, and your first ninety days of prospecting."),
 ]
 
@@ -104,9 +141,10 @@ POLICIES = [
      "are delivered to the brokerage or the named escrow agent immediately. Florida requires the broker to be a "
      "signatory on escrow accounts and to reconcile them monthly."),
     ("Files are turned in on time",
-     f"Every executed contract and addendum is uploaded within {TERMS['file_deadline']}. Commission is disbursed "
-     f"{TERMS['payout']}, and a complete file is what makes that possible. The brokerage must keep records 5 years "
-     "under s. 475.5015, Fla. Stat."),
+     f"Every executed contract and addendum goes into your SharePoint transaction folder within "
+     f"{TERMS['file_deadline']}, and the file must be complete {TERMS['file_before_closing']}. Your commission is "
+     f"paid {TERMS['payout']}, so a complete file is not administrative housekeeping — it is the precondition to "
+     "being paid at all. The brokerage must also keep these records 5 years under s. 475.5015, Fla. Stat."),
     ("Fair housing is not negotiable",
      "Apply the same criteria, the same showings, and the same service to every client and customer. Steering, "
      "selective showing, and screening language that excludes a protected class end the relationship with this "
@@ -145,9 +183,10 @@ join if you do. It is short on purpose.</p>
 worth calling. You keep {TERMS['split']} of your commission. The brokerage charges {TERMS['transaction_fee']} per closed
 transaction and {TERMS['monthly_fee']} a month. There is no desk fee, no franchise fee, no royalty,
 and no cap to work toward, because there is nothing to cap.</p>
-<p>What you get in return is not a bigger building. It is the marketing package behind your listings, files and
-templates that keep you compliant, training that is scheduled instead of promised, and a broker who picks up the phone
-when you have a contract question at 6 p.m. on a Friday.</p>
+<p>What you get in return is the media package behind your listings, files and templates that keep you compliant,
+training on the calendar, and a broker who picks up the phone when you have a contract question at 6 p.m. on a
+Friday. Page 3 sets out exactly what the brokerage produces for a listing and exactly what costs extra, because an
+agent who knows the limits can sell confidently inside them.</p>
 <p>We are a virtual brokerage today, and that is deliberate — low overhead is exactly why these numbers work. As the
 roster grows we expect to open a physical office in Hernando County. When that happens, you still will not pay a desk
 fee for it.</p>
@@ -163,12 +202,13 @@ That work goes to the agents in this brokerage.</p>
 <table class="tbl">
   <tr class="hd"><td style="width:.4in">Page</td><td>Section</td><td>What to do with it</td></tr>
   <tr><td class="c">2</td><td>Why TrueNorth</td><td>Read</td></tr>
-  <tr><td class="c">3</td><td>Commission plan and fee schedule</td><td>Read, then initial page 9</td></tr>
-  <tr><td class="c">4–5</td><td>Brokerage policies</td><td>Read, then initial page 9</td></tr>
-  <tr><td class="c">6</td><td>Getting started checklist</td><td>Work through it with us</td></tr>
-  <tr><td class="c">7</td><td>Agent information sheet</td><td>Complete and return</td></tr>
-  <tr><td class="c">8</td><td>Billing authorization</td><td>Complete and return</td></tr>
-  <tr><td class="c">9</td><td>Acknowledgment and signature</td><td>Sign and return</td></tr>
+  <tr><td class="c">3</td><td>Listing media — what we produce, and what costs extra</td><td>Read</td></tr>
+  <tr><td class="c">4</td><td>Commission plan and fee schedule</td><td>Read, then initial page 10</td></tr>
+  <tr><td class="c">5</td><td>How you get paid</td><td>Read carefully</td></tr>
+  <tr><td class="c">6–7</td><td>Brokerage policies</td><td>Read, then initial page 10</td></tr>
+  <tr><td class="c">8</td><td>Getting started checklist</td><td>Work through it with us</td></tr>
+  <tr><td class="c">9</td><td>Agent information sheet and billing authorization</td><td>Complete and return</td></tr>
+  <tr><td class="c">10</td><td>Acknowledgment and signature</td><td>Sign and return</td></tr>
 </table>
 <p class="small">Also required with your packet: a signed Independent Contractor Agreement, a completed IRS Form W-9,
 and a copy of your current Florida real estate license.</p>
@@ -180,21 +220,52 @@ P_WHY = f"""
   {"".join(f'<tr><td style="width:2.5in"><b>{t}</b></td><td>{b}</td></tr>' for t, b in BENEFITS)}
 </table>
 
-<h2>What we are not</h2>
-<p>We are not a lead-mill that sells you back your own money, and we do not promise a flood of company leads. Brokerages
-that lead with free leads usually take it out of your split somewhere else. We would rather charge you almost nothing
-and let you keep your own production.</p>
-<p>We are also not the right fit for an agent who wants someone else to run their business. You are an independent
-contractor here. The broker's job is compliance, contracts, marketing support, and training — not managing your
-calendar.</p>
+<h2>What we promise, and what we do not</h2>
+<p>We do not promise company leads, and the brokerage does not buy leads to resell to you. What we do promise is on
+pages 3 and 4: funded listing media, a broker who reviews every file, training on set dates, and a cost structure
+with nothing hidden in it.</p>
+<p>You are an independent contractor here. The broker's job is compliance, contracts, media support, and training —
+not managing your calendar or your pipeline.</p>
 
 <h2>Who this works for</h2>
 <table class="tbl">
-  <tr><td style="width:2.5in"><b>The producing agent</b></td><td>You close six or more a year and you are tired of watching a split and a franchise fee come off every check.</td></tr>
+  <tr><td style="width:2.5in"><b>The producing agent</b></td><td>You close six or more a year and you want your production to show up in your own income rather than in a split.</td></tr>
   <tr><td><b>The part-time agent</b></td><td>You close two or three a year. A $29 monthly fee does not punish you for a slow quarter, and there is no minimum production requirement.</td></tr>
-  <tr><td><b>The newly licensed agent</b></td><td>You want a broker who will sit in on your first listing appointment instead of handing you a login and a coffee mug.</td></tr>
+  <tr><td><b>The newly licensed agent</b></td><td>You want a broker who sits in on your first listing appointment and reads your first offer before it goes out.</td></tr>
   <tr><td><b>The investor-facing agent</b></td><td>You work with landlords and buyers of rental property, and you want a brokerage that can underwrite and then manage what your client buys.</td></tr>
 </table>
+"""
+
+def _addon_col(items):
+    return "<br>".join(f"{cb()} {x}" for x in items)
+
+
+P_MEDIA = f"""
+<h2>Listing media — what we produce</h2>
+<p class="lede">This is the part of a brokerage that usually gets described in adjectives. Here it is in nouns, so you
+know exactly what you can promise a seller before you walk into the appointment.</p>
+
+<h3>Funded by the brokerage on every listing you take</h3>
+<table class="tbl">
+  <tr class="hd"><td style="width:2.1in">What you get</td><td>What it actually is</td></tr>
+  {"".join(f'<tr><td><b>{t}</b></td><td>{b}</td></tr>' for t, b in MEDIA_INCLUDED)}
+</table>
+
+<h3>Why the brokerage can fund this at {TERMS['monthly_fee']} a month</h3>
+<p>Because of how it is produced. The brokerage shoots the property, and a dedicated offshore editing team does the
+post-production — photo editing, video cutting, floor plans — at a fraction of what a local media house charges for
+the same output. That structural saving is what pays for the package, and it goes to you rather than to a vendor.</p>
+<p>It also sets the ceiling: the walkthrough is an edited tour, not a short film. Promise what is in the table above
+and you will never be caught out.</p>
+
+<h3>Add-ons, at our cost plus 10%</h3>
+<table class="tbl">
+  <tr><td style="width:3.2in">{_addon_col(MEDIA_ADDONS[:4])}</td><td>{_addon_col(MEDIA_ADDONS[4:])}</td></tr>
+</table>
+<p>Order these through the brokerage and you pay the vendor invoice plus ten percent; we will show you the invoice.
+You may equally hire a vendor yourself, as long as the advertising rules on page 6 are followed. Whether you absorb
+the cost or pass it to your seller belongs in the listing agreement, before the money is spent, and the brokerage
+does not advance it.</p>
 """
 
 P_FEES = f"""
@@ -208,33 +279,56 @@ P_FEES = f"""
 <h2>What the agent pays for</h2>
 <ul class="list">{"".join(f"<li>{x}</li>" for x in AGENT_PAYS)}</ul>
 
-<h2>How you get paid</h2>
-<p><b>Disbursement.</b> At closing, the title company or closing agent sends the full commission to the brokerage. We
-deduct the {TERMS['transaction_fee']} transaction fee and disburse the balance to you {TERMS['payout']}, by direct
-deposit, with a commission statement showing the math.</p>
-<p><b>Referral and co-broke splits</b> agreed in writing before closing come off the top before the transaction fee is
-applied.</p>
-<p><b>Commission disputes.</b> If a cooperating brokerage or a client disputes a commission, the brokerage holds the
-disputed portion until it is resolved and keeps you informed in writing.</p>
-<p><b>Leaving.</b> If you transfer your license out, pending transactions under contract on your departure date close
-through TrueNorth on these same terms, and you are paid normally. Listings belong to the brokerage; we release them to
-you or to your seller on request, in writing, with no release fee.</p>
-
 <h2>Monthly fee, in plain terms</h2>
 <p>The {TERMS['monthly_fee']} monthly fee is billed on the first of each month and covers your brokerage email
-alias, the shared drive and templates, signage and lockbox use, and broker file review. It is not prorated for a partial
-first month, and it stops the month after you notify us in writing that you are leaving.</p>
+alias, the shared drive and templates, broker file review, and your page on the website. It is not prorated for a
+partial first month, and it stops the month after you notify us in writing that you are leaving.</p>
+"""
+
+P_PAID = f"""
+<h2>How you get paid</h2>
+<p class="lede">Your commission is paid to you directly by the closing agent, at the closing table. It does not
+route through a brokerage account and back out to you. The sequence does not vary, and step one is yours.</p>
+
+<table class="tbl">
+  <tr class="hd"><td style="width:.4in">#</td><td style="width:1.9in">Step</td><td>What happens</td></tr>
+  <tr><td class="c">1</td><td><b>You upload the complete file</b></td><td>No later than {TERMS['file_before_closing']}, everything goes into your SharePoint transaction folder: the executed contract and all addenda, disclosures, the escrow receipt, inspection and repair documents, any referral or co-broke agreement, and the listing or commission agreement establishing what you are owed.</td></tr>
+  <tr><td class="c">2</td><td><b>The broker reviews it</b></td><td>Missing or unsigned documents come back to you. Nothing further happens until the file is complete — that review is the broker's statutory supervision duty, not a formality.</td></tr>
+  <tr><td class="c">3</td><td><b>The broker issues the disbursement authorization</b></td><td>On a complete file, the broker signs a commission disbursement authorization and sends it directly to the closing agent, naming you, your amount, and the brokerage's transaction fee.</td></tr>
+  <tr><td class="c">4</td><td><b>The closing agent pays you</b></td><td>At closing, the closing agent cuts your commission check or wire to you, and a separate check for the {TERMS['transaction_fee']} transaction fee to {LEGAL_NAME}. Both come out of the commission shown on the closing statement.</td></tr>
+</table>
+
+<div class="callout">
+  <b>Why the file has to be complete first.</b> Under s. 475.42(1)(d), Fla. Stat., a sales associate may not collect
+  money in connection with a real estate transaction except in the name of their employer and with the employer's
+  express consent. The signed disbursement authorization <i>is</i> that consent. No complete file means no
+  authorization, and no authorization means the closing agent cannot legally pay you.
+</div>
+
+<h3>The details</h3>
+<p><b>Referral and co-broke splits</b> agreed in writing before closing are shown on the authorization and paid by
+the closing agent accordingly. Give us the written agreement with the file, not at the closing table.</p>
+<p><b>If a closing agent will not disburse to a licensee,</b> the commission goes to the brokerage and we pay you,
+less the transaction fee, within one business day of the funds clearing. Same money, a day or two later.</p>
+<p><b>Commission disputes.</b> A disputed portion is held by the closing or escrow agent until it is resolved, and
+you are kept informed in writing.</p>
+<p><b>Leaving.</b> If you transfer your license out, transactions under contract on your departure date close through
+TrueNorth on these same terms and through this same process. Listings belong to the brokerage; we release them to you
+or to your seller on request, in writing, with no release fee.</p>
+<p><b>Your 1099.</b> Which party reports a direct disbursement depends on the closing agent, so confirm with your
+own tax preparer. Your SharePoint files give you a complete record of every disbursement; keep it for whoever
+prepares your return.</p>
 """
 
 P_POL1 = f"""
 <h2>Brokerage policies</h2>
 <p class="lede">These exist because Florida license law requires them, or because they protect your license and the
 brokerage's. They are not negotiable, and they are short.</p>
-{"".join(f'<h3>{t}</h3><p>{b}</p>' for t, b in POLICIES[:3])}
+{"".join(f'<h3>{t}</h3><p>{b}</p>' for t, b in POLICIES[:4])}
 """
 
 P_POL2 = f"""
-{"".join(f'<h3>{t}</h3><p>{b}</p>' for t, b in POLICIES[3:])}
+{"".join(f'<h3>{t}</h3><p>{b}</p>' for t, b in POLICIES[4:])}
 
 <h3>Supervision and file review</h3>
 <p>Every file is reviewed by the broker. Expect questions about missing disclosures, unsigned addenda, and deadlines
@@ -254,6 +348,14 @@ advertising policy above. Return or destroy signage and marketing bearing the br
 <p>Client lists, contact records, and transaction files stay confidential during and after your
 time here. Client information collected under the brokerage belongs to the brokerage and the client, not to a vendor
 and not to a competitor.</p>
+
+<h2>Before your first transaction</h2>
+<p>{cb()} Your license shows TrueNorth Brokerage Group as your employer on the DBPR licensee search<br>
+{cb()} Your MLS and association records show the brokerage<br>
+{cb()} Your signature block, business cards, and social profiles carry the brokerage name<br>
+{cb()} You have shared drive access and Form Simplicity set up through your association<br>
+{cb()} You have read the advertising and escrow policies on pages 6 and 7<br>
+{cb()} You have a SharePoint transaction folder and know what the broker needs in it before closing</p>
 """
 
 P_START = f"""
@@ -264,20 +366,13 @@ P_START = f"""
   {"".join(f'<tr><td class="c">{i}</td><td><b>{t}</b></td><td>{b}</td></tr>' for i, (t, b) in enumerate(GETTING_STARTED, 1))}
 </table>
 
-<h2>Before your first transaction</h2>
-<p>{cb()} Your license shows TrueNorth Brokerage Group as your employer on the DBPR licensee search<br>
-{cb()} Your MLS and association records show the brokerage<br>
-{cb()} Your signature block, business cards, and social profiles carry the brokerage name<br>
-{cb()} You have shared drive access and Form Simplicity set up through your association<br>
-{cb()} You have read the advertising and escrow policies on pages 4 and 5</p>
-
 <h2>Who to call</h2>
 <table class="tbl">
   <tr class="hd"><td style="width:2.3in">For</td><td>Contact</td></tr>
   <tr><td>Contracts, offers, disputes, anything urgent</td><td>{BROKER}, Broker-Owner · {PHONE} · {EMAIL}</td></tr>
-  <tr><td>Commission disbursement and billing</td><td>{EMAIL}</td></tr>
-  <tr><td>Listing marketing, photography, signage</td><td>{EMAIL}</td></tr>
-  <tr><td>Your association, MLS, and lockbox</td><td>Your local board — record your contact here: {box("1.8in")}</td></tr>
+  <tr><td>Disbursement authorizations and billing</td><td>{EMAIL}</td></tr>
+  <tr><td>Listing media, scheduling a shoot, add-on quotes</td><td>{EMAIL}</td></tr>
+  <tr><td>Your association, MLS, and lockbox</td><td>Your local board: {box("2.0in")}</td></tr>
 </table>
 """
 
@@ -304,19 +399,22 @@ P_INFO = f"""
 
 P_BILL = f"""
 <h2>Billing authorization</h2>
-<p class="lede">Two charges, both predictable: {TERMS['monthly_fee']} a month, and {TERMS['transaction_fee']} per closed
-transaction deducted at disbursement.</p>
+<p class="lede">Two charges, both predictable: {TERMS['monthly_fee']} a month on your payment method, and
+{TERMS['transaction_fee']} per closed transaction, paid to the brokerage by the closing agent out of your commission.</p>
 
 <table class="tbl">
   <tr class="hd"><td style="width:2.2in">Charge</td><td style="width:1.4in">Amount</td><td>When</td></tr>
   <tr><td>Monthly technology fee</td><td>{TERMS['monthly_fee']}</td><td>1st of each month, beginning {box("1.1in")}</td></tr>
-  <tr><td>Transaction fee</td><td>{TERMS['transaction_fee']}</td><td>Deducted from your commission at disbursement</td></tr>
+  <tr><td>Transaction fee</td><td>{TERMS['transaction_fee']}</td><td>Paid to the brokerage by the closing agent at closing, from your commission</td></tr>
 </table>
 
 <h2>Authorization</h2>
-<p>I authorize {LEGAL_NAME} to charge the payment method I provide for the monthly technology fee, and to deduct the
-transaction fee from commissions due to me at disbursement. I may change or revoke this authorization with 10 days'
-written notice; fees already earned and transactions already closed are unaffected.</p>
+<p>I authorize {LEGAL_NAME} to charge the payment method I provide for the monthly technology fee, and to direct the
+closing agent, through a commission disbursement authorization signed by the broker, to pay the
+{TERMS['transaction_fee']} transaction fee to the brokerage from the commission due on each transaction I close. If a
+closing agent will not disburse directly to a licensee, I authorize the brokerage to receive the commission and remit
+my share less the transaction fee. I may change or revoke this authorization with 10 days' written notice; fees
+already earned and transactions already closed are unaffected.</p>
 
 <table class="form">
   <tr><td>Agent name<div>{box("3.1in")}</div></td><td>Date<div>{box("2.3in")}</div></td></tr>
@@ -341,6 +439,8 @@ is governed by the Independent Contractor Agreement, which is signed separately.
 <table class="tbl">
   <tr><td style="width:.4in" class="c">{cb()}</td><td>I have read the <b>commission plan and fee schedule</b> on page 3 and understand that I keep {TERMS['split']} of my commission, that the brokerage charges {TERMS['transaction_fee']} per closed transaction and {TERMS['monthly_fee']} per month, and that no other brokerage fees apply.</td></tr>
   <tr><td class="c">{cb()}</td><td>I have read the <b>brokerage policies</b> on pages 4 and 5, including the policies on commission negotiability, advertising, escrow and trust funds, file deadlines, and fair housing.</td></tr>
+  <tr><td class="c">{cb()}</td><td>I have read <b>how I get paid</b> on page 5. I understand that I must upload a complete transaction file to SharePoint {TERMS['file_before_closing']}, that the broker issues a <b>commission disbursement authorization</b> only on a complete file, and that this authorization is what allows the closing agent to pay me directly.</td></tr>
+  <tr><td class="c">{cb()}</td><td>I have read <b>listing media</b> on page 3 and understand exactly what the brokerage produces at no cost, and that printing, signage, lockboxes, and upgraded media are available at the brokerage's cost plus 10%.</td></tr>
   <tr><td class="c">{cb()}</td><td>I understand I am an <b>independent contractor</b>, not an employee, that no taxes are withheld, and that I will receive a Form 1099.</td></tr>
   <tr><td class="c">{cb()}</td><td>I understand I may not work a TrueNorth transaction until my license transfer is <b>active with the DBPR</b>.</td></tr>
   <tr><td class="c">{cb()}</td><td>I have provided a copy of my <b>Florida real estate license</b>, a completed <b>Form W-9</b>, and a signed <b>Independent Contractor Agreement</b>.</td></tr>
@@ -369,10 +469,7 @@ Agreement, Chapter 475, Florida Statutes, or the rules of the Florida Real Estat
 those authorities differ, the law and the signed agreement control.</p>
 """
 
-_FEES_MAIN, _FEES_TAIL = P_FEES.split("<p><b>Commission disputes.</b>", 1)
-_FEES_TAIL = "<p><b>Commission disputes.</b>" + _FEES_TAIL
-
-PAGES = [P_WELCOME, P_WHY, _FEES_MAIN, _FEES_TAIL + P_POL1, P_POL2, P_START, P_INFO, P_BILL, P_SIGN]
+PAGES = [P_WELCOME, P_WHY, P_MEDIA, P_FEES, P_PAID, P_POL1, P_POL2, P_START, P_INFO, P_BILL, P_SIGN]
 
 CSS = f"""{BASE_CSS}
 @page{{size:8.5in 11in;margin:0}}
@@ -387,7 +484,7 @@ header{{display:flex;justify-content:space-between;align-items:flex-start;gap:.3
 .body{{flex:1}}
 h1{{font-family:'Fraunces',Georgia,serif;font-size:21pt;font-weight:500;color:{NAVY};letter-spacing:-.01em;margin-bottom:.08in}}
 h2{{font-family:'Fraunces',Georgia,serif;font-size:11pt;font-weight:600;color:{NAVY};margin:.16in 0 .06in}}
-h3{{font-family:'Fraunces',Georgia,serif;font-size:9.5pt;font-weight:600;color:{NAVY};margin:.13in 0 .03in}}
+h3{{font-family:'Fraunces',Georgia,serif;font-size:9.5pt;font-weight:600;color:{NAVY};margin:.11in 0 .03in}}
 p{{margin-bottom:.07in}}
 .lede{{font-size:9pt;color:#334155}}
 .small{{font-size:7.4pt;color:{SLATE};line-height:1.5}}

@@ -45,7 +45,7 @@ export const rebateTiers: { price: L<string>; rebate: string }[] = [
   { price: { en: "$750,000 and above", es: "$750,000 o más" }, rebate: "$5,000" },
 ];
 
-/** The listing marketing package, included at the single listing fee. */
+/** The listing media package, included at the single listing fee. */
 export const marketingSuite: { icon: string; title: L<string>; body: L<string> }[] = [
   {
     icon: "image",
@@ -135,23 +135,23 @@ export const agentBenefits: { icon: string; title: L<string>; body: L<string> }[
     icon: "chat",
     title: { en: "The broker answers his own phone", es: "El corredor contesta su propio teléfono" },
     body: {
-      en: "You are not routed to a team lead. Contract questions go straight to the broker-owner and get an answer the same day.",
-      es: "No lo redirigen a un líder de equipo. Las preguntas de contrato van directo al corredor-propietario y reciben respuesta el mismo día.",
+      en: "Contract questions go straight to the broker-owner, by phone, and get an answer the same day.",
+      es: "Las preguntas de contrato van directo al corredor-propietario, por teléfono, y reciben respuesta el mismo día.",
     },
   },
   {
     icon: "image",
-    title: { en: "The listing package, at your disposal", es: "El paquete de marketing, a su disposición" },
+    title: { en: "Listing media on your listings too", es: "Medios para sus propiedades también" },
     body: {
-      en: "Photography, aerial, video, floor plans, flyers, and open house support on your listings too. You win listings against agents who have to pay for all of it themselves.",
-      es: "Fotografía, aéreo, video, planos, volantes y apoyo en casas abiertas también en sus propiedades. Gana listados frente a agentes que pagan todo eso por su cuenta.",
+      en: "Photography shot by us and professionally edited, aerial stills and clips, a basic edited walkthrough video, a measured floor plan, listing copy and syndication, and a digital flyer — funded by the brokerage. Printing, signage, lockboxes, and upgraded media are available at our cost plus 10%.",
+      es: "Fotografía tomada por nosotros y editada profesionalmente, tomas aéreas, un video de recorrido básico editado, un plano medido, el texto del listado y su difusión, y un volante digital — financiados por la correduría. Impresión, letreros, cajas de llaves y medios superiores están disponibles a nuestro costo más 10%.",
     },
   },
   {
     icon: "doc",
-    title: { en: "Your files and forms, organised", es: "Sus expedientes y formularios, organizados" },
+    title: { en: "Your files and forms, organized", es: "Sus expedientes y formularios, organizados" },
     body: {
-      en: "A shared drive with every template, checklist, and closed file, plus broker review on each one so nothing reaches the table with a disclosure missing. Bring whatever CRM you already like — we will not bill you for one you would not use.",
+      en: "A shared drive with every template, checklist, and closed file, plus broker review on each one so nothing reaches the table with a disclosure missing. Bring whatever CRM you already like — we do not bill you for software you would not use.",
       es: "Una unidad compartida con cada plantilla, lista de verificación y expediente cerrado, más la revisión del corredor en cada uno para que nada llegue al cierre sin una divulgación. Traiga el CRM que ya usa — no le cobraremos por uno que no usaría.",
     },
   },
@@ -167,8 +167,8 @@ export const agentBenefits: { icon: string; title: L<string>; body: L<string> }[
     icon: "home",
     title: { en: "Business the rental side creates", es: "Negocio que genera el lado de rentas" },
     body: {
-      en: "We manage rentals across Hernando County. Those owners buy, sell, and refer — and that flow goes to the agents in this brokerage, not to a call center.",
-      es: "Administramos rentas en todo el Condado de Hernando. Esos propietarios compran, venden y refieren — y ese flujo va a los agentes de esta correduría, no a un centro de llamadas.",
+      en: "We manage rentals across Hernando County. Those owners buy, sell, and refer — and that work goes to the agents in this brokerage.",
+      es: "Administramos rentas en todo el Condado de Hernando. Esos propietarios compran, venden y refieren — y ese trabajo va a los agentes de esta correduría.",
     },
   },
 ];
@@ -211,7 +211,7 @@ export const feeTable: { label: L<string>; tn: L<string>; typical: L<string> }[]
     typical: { en: "Bundled, or billed per file", es: "Incluido, o cobrado por expediente" },
   },
   {
-    label: { en: "Listing marketing package", es: "Paquete de marketing de listados" },
+    label: { en: "Listing media package", es: "Paquete de medios del listado" },
     tn: { en: "Included", es: "Incluido" },
     typical: { en: "Agent pays per listing", es: "El agente paga por listado" },
   },

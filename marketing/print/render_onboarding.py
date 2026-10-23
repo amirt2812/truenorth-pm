@@ -281,7 +281,7 @@ transfer is active.</p>
     ("License transfer submitted.", "You submit the change of employer through DBPR online the day the packet lands."),
     ("License active, and only then.", "Until DBPR shows TrueNorth as the employer, the agent may not list, show, write, or advertise anything."),
     ("Association, MLS, and lockbox.", "Their board record moves to the brokerage so listings publish correctly."),
-    ("Tools and access.", "Email alias, shared drive, Form Simplicity, templates, and the agent page on the website."),
+    ("Tools and access.", "Email alias, SharePoint transaction folders, Form Simplicity, templates, and the agent page on the website."),
     ("First ninety days.", "Scheduled training, the broker at the first listing appointment and first offer, and a thirty-day review."),
 ])}
 
@@ -301,6 +301,15 @@ transfer is active.</p>
 shows this brokerage as their employer.</b> Working before that is a second-degree misdemeanor under
 s. 475.42(1)(b), Fla. Stat., for them, and a supervision problem for you. Check the DBPR record yourself and screenshot
 it into their file. Do not take their word for it.</p>
+
+<h2>How they get paid — walk them through this on day one</h2>
+<p>The agent uploads the complete file to SharePoint
+<span class="clock">3 business days before closing</span>; you review it; on a complete file you sign a commission
+disbursement authorization and send it to the closing agent, who pays the agent directly and pays the brokerage its
+$399 transaction fee by separate check. Under s. 475.42(1)(d), Fla. Stat., a sales associate may collect
+compensation only with their employer's express consent — your signed authorization <i>is</i> that consent, which is
+why an incomplete file genuinely stops the payment. Where a closing agent will not disburse to a licensee, the
+commission comes to the brokerage and you remit within one business day of the funds clearing, less the fee.</p>
 """
 
 A2 = f"""
@@ -312,16 +321,24 @@ A2 = f"""
     (cb(), "MLS profile and firm affiliation updated", "Stellar MLS", box(".8in")),
     (cb(), "Lockbox key or app transferred", "Their board", box(".8in")),
     (cb(), "Email alias created and forwarding confirmed", "Microsoft 365", box(".8in")),
-    (cb(), "Shared drive access granted, folder structure walked through", "SharePoint", box(".8in")),
+    (cb(), "SharePoint access granted, transaction folder structure walked through", "SharePoint", box(".8in")),
+    (cb(), "Disbursement authorization process explained and a blank form shown", "Agent file", box(".8in")),
     (cb(), "Form Simplicity set up for forms and e-signature", "Their association", box(".8in")),
     (cb(), "Added to the website agent page", "truenorthpm.co", box(".8in")),
     (cb(), "Signage and lockbox issued, count recorded", "Office", box(".8in")),
 ], ["", "3.1in", "1.3in", ".8in"])}
 
+
+<h2>What they must know before their first transaction</h2>
+<p>{cb()} Every advertisement carries the licensed brokerage name &nbsp; {cb()} They never hold anyone's money, ever
+&nbsp; {cb()} Executed documents reach SharePoint within 2 business days &nbsp; {cb()} Screening criteria and service
+are identical for every client &nbsp; {cb()} Commission rates are theirs to negotiate and are never discussed with
+competing firms</p>
+
 <h2>Stage 6 — first ninety days</h2>
 {table(["When", "What"], [
-    ("Day 1", "Ninety minutes with the broker: contracts, our file standards, escrow rules, advertising rules, and the three things that get licenses suspended."),
-    ("Week 1", "Business plan conversation. Where their next five deals actually come from, written down."),
+    ("Day 1", "Ninety minutes with the broker: contracts, file standards, escrow and advertising rules, and the three things that get licenses suspended."),
+    ("Week 1", "Business plan. Where their next five deals come from, written down."),
     ("Week 2", "Pricing and CMA workshop. They price three live properties and defend the number."),
     ("Week 3", "Contract-to-close walkthrough on a real file."),
     ("First listing appointment", "Broker attends. Not to take over — to watch and debrief."),
@@ -350,7 +367,7 @@ A3 = f"""
     ("License renewal and CE", "Every two years", "An expired license cancels their authority to act"),
     ("Post-licensing education", "Before first renewal", "A new licensee's license becomes void without it"),
     ("Association and MLS dues", "Annually", "Lapsed MLS access stops listings publishing"),
-    ("File review", "Every transaction", "Your statutory supervision duty, not a courtesy"),
+    ("File review and disbursement authorization", "Every transaction", "Your supervision duty, and the only lawful route to the agent's commission"),
     ("Escrow reconciliation", "Monthly", "Rule 61J2-14.012, signed by you"),
 ], ["2.0in", "1.3in", ""])}
 
