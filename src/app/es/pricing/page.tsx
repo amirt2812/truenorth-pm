@@ -35,7 +35,7 @@ const feesWeAvoid = [
 ];
 
 const pricingFaqs = [
-  { q: "¿Cuánto cuesta la administración de propiedades?", a: "Los planes integrales comienzan en $99/mes (Essential), $149/mes (Plus) y $229/mes (Premier). El servicio de solo arrendamiento comienza en 75% de la primera renta (tarifa mínima por confirmar), y solo renovación comienza en $299. El precio final depende del tipo de propiedad, ubicación, condición, alcance del servicio y un acuerdo de administración firmado." },
+  { q: "¿Cuánto cuesta la administración de propiedades?", a: "Los planes integrales comienzan en $99/mes (Essential), $149/mes (Plus) y $229/mes (Premier). El servicio de solo arrendamiento comienza en 75% de la primera renta (mínimo de $795), y solo renovación comienza en $299. El precio final depende del tipo de propiedad, ubicación, condición, alcance del servicio y un acuerdo de administración firmado." },
   { q: "¿Ofrecen servicios de solo arrendamiento?", a: "Sí. Nuestro servicio de Solo Arrendamiento maneja la promoción, selección, visitas y firma del contrato para propietarios que autoadministran el día a día." },
   { q: "¿Hay tarifas de configuración o cancelación?", a: "Cualquier término de configuración o cancelación se indica con claridad en su acuerdo de administración antes de firmar. Evitamos términos de cancelación poco claros." },
   { q: "¿El precio es igual para todas las propiedades?", a: "No. El precio depende del tipo de propiedad, ubicación, condición y alcance del servicio, por eso entregamos una propuesta clara para su propiedad específica." },

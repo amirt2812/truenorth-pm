@@ -31,7 +31,7 @@ const included = [
   { icon: "shield", title: "Tenant screening", body: "A consistent, fair-housing-compliant screening process." },
   { icon: "dollar", title: "Rent collection", body: "Online rent collection and reminders through RentRedi." },
   { icon: "wrench", title: "Maintenance coordination", body: "Triage, vendor dispatch, and documentation with photos and invoices." },
-  { icon: "eye", title: "Inspections", body: "Periodic inspections to protect your asset (cadence by plan)." },
+  { icon: "eye", title: "Inspections", body: "Inspections to protect your asset: twice a year on Plus, quarterly on Premier." },
   { icon: "doc", title: "Lease renewals", body: "Market-informed renewal pricing and paperwork handled for you." },
   { icon: "chart", title: "Owner reporting", body: "Clear monthly statements and a performance snapshot." },
   { icon: "compass", title: "Rental performance advisory", body: "Practical recommendations to optimize your rental over time." },

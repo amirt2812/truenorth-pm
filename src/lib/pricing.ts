@@ -37,7 +37,7 @@ export const managementPlans: Plan[] = [
     featured: true,
     features: [
       "Everything in Essential",
-      "Periodic property inspections",
+      "Property inspections twice a year",
       "Priority maintenance coordination",
       "Owner approval thresholds you set",
       "Lease renewal management",
@@ -52,7 +52,7 @@ export const managementPlans: Plan[] = [
     blurb: "Full-service, white-glove management for owners who want maximum visibility and advisory.",
     features: [
       "Everything in Plus",
-      "Enhanced inspection cadence",
+      "Quarterly property inspections",
       "Rental performance advisory",
       "Capex & renewal planning support",
       "Dedicated point of contact",
@@ -67,7 +67,7 @@ export const aLaCartePlans: Plan[] = [
     name: "Leasing Only",
     price: "Starting at 75%",
     cadence: "of first month's rent",
-    blurb: "Tenant placement for self-managing owners. Minimum fee to be confirmed.",
+    blurb: "Tenant placement for self-managing owners. $795 minimum.",
     features: [
       "Market-informed rent positioning",
       "Listing & marketing",
@@ -131,7 +131,7 @@ export const managementPlansEs: Plan[] = [
     featured: true,
     features: [
       "Todo lo de Essential",
-      "Inspecciones periódicas de la propiedad",
+      "Inspecciones de la propiedad dos veces al año",
       "Coordinación prioritaria de mantenimiento",
       "Umbrales de aprobación que usted define",
       "Gestión de renovación de contrato",
@@ -146,7 +146,7 @@ export const managementPlansEs: Plan[] = [
     blurb: "Administración integral de alto nivel para propietarios que quieren máxima visibilidad y asesoría.",
     features: [
       "Todo lo de Plus",
-      "Mayor frecuencia de inspecciones",
+      "Inspecciones trimestrales de la propiedad",
       "Asesoría de rendimiento de la renta",
       "Apoyo en planificación de capex y renovaciones",
       "Punto de contacto dedicado",
@@ -161,7 +161,7 @@ export const aLaCartePlansEs: Plan[] = [
     name: "Solo Arrendamiento",
     price: "Desde 75%",
     cadence: "de la primera renta",
-    blurb: "Colocación de inquilinos para propietarios que autoadministran. Tarifa mínima por confirmar.",
+    blurb: "Colocación de inquilinos para propietarios que autoadministran. Mínimo de $795.",
     features: [
       "Posicionamiento de renta informado por el mercado",
       "Publicación y promoción",

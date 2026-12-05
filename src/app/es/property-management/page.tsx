@@ -33,7 +33,7 @@ const included = [
   { icon: "shield", title: "Selección de inquilinos", body: "Un proceso de selección consistente y conforme a la ley de vivienda justa." },
   { icon: "dollar", title: "Cobro de renta", body: "Cobro de renta en línea y recordatorios con RentRedi." },
   { icon: "wrench", title: "Coordinación de mantenimiento", body: "Triaje, envío de proveedores y documentación con fotos y facturas." },
-  { icon: "eye", title: "Inspecciones", body: "Inspecciones periódicas para proteger su activo (frecuencia según el plan)." },
+  { icon: "eye", title: "Inspecciones", body: "Inspecciones para proteger su activo: dos veces al año en Plus, trimestrales en Premier." },
   { icon: "doc", title: "Renovaciones de contrato", body: "Precio de renovación informado por el mercado y papeleo gestionado por usted." },
   { icon: "chart", title: "Reportes para el propietario", body: "Estados de cuenta mensuales claros y un resumen de rendimiento." },
   { icon: "compass", title: "Asesoría de rendimiento", body: "Recomendaciones prácticas para optimizar su renta con el tiempo." },

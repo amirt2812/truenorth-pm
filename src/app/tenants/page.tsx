@@ -25,7 +25,7 @@ const steps = [
 const tenantFaqs = [
   { q: "How do I pay rent?", a: `Rent is paid online through the ${site.softwarePlatform} tenant portal. You can set up reminders and track your payment history.` },
   { q: "How do I submit a maintenance request?", a: "Submit non-emergency requests with photos through the tenant portal. For life-safety emergencies, call 911 first; for urgent property emergencies, call us." },
-  { q: "What are your screening criteria?", a: "We apply consistent, fair-housing-compliant criteria to every applicant. [INSERT specific, attorney-reviewed screening criteria here once confirmed.]" },
+  { q: "What are your screening criteria?", a: "We apply the same fair-housing-compliant criteria to every applicant: verifiable income (generally 2.5 to 3 times the monthly rent), a credit and background check, prior evictions, and rental history. You get the full written criteria before you apply." },
   { q: "Do I need renter's insurance?", a: "Renter's insurance is strongly recommended (and may be required by your lease) to protect your belongings. [INSERT specific lease requirement.]" },
   { q: "What's your pet policy?", a: "[INSERT pet policy.] Assistance animals and service animals are accommodated in accordance with applicable fair housing law; documentation requirements follow the law." },
 ];

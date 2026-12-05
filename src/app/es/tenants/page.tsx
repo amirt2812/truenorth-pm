@@ -27,7 +27,7 @@ const steps = [
 const tenantFaqs = [
   { q: "¿Cómo pago la renta?", a: `La renta se paga en línea por el portal del inquilino de ${site.softwarePlatform}. Puede configurar recordatorios y seguir su historial de pagos.` },
   { q: "¿Cómo envío una solicitud de mantenimiento?", a: "Envíe solicitudes no urgentes con fotos por el portal del inquilino. Para emergencias de vida, llame primero al 911; para emergencias urgentes de la propiedad, llámenos." },
-  { q: "¿Cuáles son sus criterios de selección?", a: "Aplicamos criterios consistentes y conformes a la vivienda justa a cada solicitante. [INSERTAR criterios de selección específicos y revisados por un abogado una vez confirmados.]" },
+  { q: "¿Cuáles son sus criterios de selección?", a: "Aplicamos los mismos criterios conformes a la vivienda justa a cada solicitante: ingresos verificables (generalmente de 2.5 a 3 veces la renta mensual), verificación de crédito y antecedentes, desalojos previos e historial de renta. Usted recibe los criterios completos por escrito antes de aplicar." },
   { q: "¿Necesito seguro de inquilino?", a: "Se recomienda enfáticamente el seguro de inquilino (y puede ser requerido por su contrato) para proteger sus pertenencias. [INSERTAR el requisito específico del contrato.]" },
   { q: "¿Cuál es su política de mascotas?", a: "[INSERTAR política de mascotas.] Los animales de asistencia y de servicio se acomodan conforme a la ley de vivienda justa aplicable; los requisitos de documentación siguen la ley." },
 ];

@@ -33,7 +33,7 @@ const feesWeAvoid = [
 ];
 
 const pricingFaqs = [
-  { q: "How much does property management cost?", a: "Full-service plans start at $99/month (Essential), $149/month (Plus), and $229/month (Premier). Leasing-only starts at 75% of the first month's rent (minimum fee to be confirmed), and renewal-only starts at $299. Final pricing depends on property type, location, condition, service scope, and a signed management agreement." },
+  { q: "How much does property management cost?", a: "Full-service plans start at $99/month (Essential), $149/month (Plus), and $229/month (Premier). Leasing-only starts at 75% of the first month's rent ($795 minimum), and renewal-only starts at $299. Final pricing depends on property type, location, condition, service scope, and a signed management agreement." },
   { q: "Do you offer leasing-only services?", a: "Yes. Our Leasing Only service handles marketing, screening, showings, and lease execution for owners who self-manage day to day." },
   { q: "Are there setup or cancellation fees?", a: "Any setup or cancellation terms are stated plainly in your management agreement before you sign. We avoid unclear cancellation terms." },
   { q: "Is pricing the same for every property?", a: "No. Pricing is subject to property type, location, condition, and service scope, which is why we provide a clear proposal for your specific property." },
