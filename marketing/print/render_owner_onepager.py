@@ -33,10 +33,10 @@ PLANS = [
      ["Online rent collection", "Owner statements in your portal", "Maintenance intake and triage",
       "Lease enforcement support", "Annual rent-strategy review"]),
     ("Plus", "$149", "/mo", "Our most popular plan. Adds eyes on the property.",
-     ["Everything in Essential", "Periodic inspections", "Priority maintenance coordination",
+     ["Everything in Essential", "Inspections twice a year", "Priority maintenance coordination",
       "Approval thresholds you set", "Renewals handled for you"]),
     ("Premier", "$229", "/mo", "Full service, with advisory and planning.",
-     ["Everything in Plus", "Enhanced inspection cadence", "Rental performance advisory",
+     ["Everything in Plus", "Quarterly inspections", "Rental performance advisory",
       "Capex and renewal planning", "Dedicated point of contact"]),
 ]
 
