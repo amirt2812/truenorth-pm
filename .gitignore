@@ -29,3 +29,6 @@ yarn-error.log*
 
 # vercel
 .vercel
+
+# property inspection findings and reports (client data, never published)
+/inspections/

@@ -8,6 +8,7 @@ from /public) screenshotted at exact platform dimensions with headless Chrome.
     python3 marketing/social/render.py fb-cover   # one asset by name
 """
 import math
+import os
 import pathlib
 import subprocess
 import sys
@@ -16,7 +17,7 @@ import time
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 OUT = ROOT / "marketing" / "social" / "images"
-CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+CHROME = os.environ.get("CHROME", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
 H_LOGO = (ROOT / "public" / "logo-horizontal.png").as_uri()  # 1939 x 498, includes tagline
 S_LOGO = (ROOT / "public" / "logo-stacked.png").as_uri()  # 1747 x 1101; mark = x549–1198, y0–553
 
