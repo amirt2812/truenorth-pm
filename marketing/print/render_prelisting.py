@@ -25,12 +25,16 @@ before the full checklist:
         "1.3": {"status": "fix", "priority": "A", "note": "What was found.",
                 "who": "Roofer", "cost": "$450", "due": "Dec 18"},
         "1.4": {"status": "ok"},
-        "3.11": {"status": "na"}
+        "3.11": {"status": "na"},
+        "6.2": {"status": "check", "priority": "B", "note": "Could not be tested."}
       },
-      "extra": [{"area": "Other", "note": "...", "priority": "C"}]
+      "extra": [{"area": "Other", "note": "...", "priority": "C"}],
+      "omit": ["1.12", "9", "10"],            items or whole sections left off this report
+      "decision_label": "..."                 replaces the wording of the conditional decision
     }
 
-Every "fix" item lands on the deficiency report automatically. Findings files
+Every "fix" item lands on the deficiency report automatically, and so does every
+"check" item, which is one that could not be verified on site. Findings files
 name a client's property, so they live in /inspections, which is gitignored.
 
 Item numbers are positional. Add new items at the end of a section so saved
@@ -272,6 +276,21 @@ def sheet(title, n, total, body):
     return f'<section class="sheet">{head()}<div class="body">{body}</div>{foot}</section>'
 
 
+def filled_in(data):
+    return bool(data.get("items") or data.get("extra"))
+
+
+def kept(data):
+    """Sections and items for this report, numbered as in the template, minus anything under 'omit'."""
+    omit = set(data.get("omit") or [])
+    out = []
+    for s, (name, where, items) in enumerate(SECTIONS, 1):
+        rows = [(f"{s}.{i}", label, std) for i, (label, std) in enumerate(items, 1) if f"{s}.{i}" not in omit]
+        if str(s) not in omit and rows:
+            out.append((s, name, where, rows))
+    return out
+
+
 def lines(text, width):
     return max(1, math.ceil(len(text) / width))
 
@@ -283,15 +302,17 @@ def row_pt(label, std, note):
 def item_row(ref, label, std, result):
     status = result.get("status", "")
     note = esc(result.get("note"))
-    if status == "fix" and result.get("priority"):
+    if status in OPEN and result.get("priority"):
         note = f'<b>{esc(result["priority"])}</b> {note}'
     return (
-        f'<tr class="{"isfix" if status == "fix" else ""}"><td class="ref">{ref}</td>'
+        f'<tr class="{"isfix" if status in OPEN else ""}"><td class="ref">{ref}</td>'
         f'<td><b>{label}.</b> <span class="std">{std}</span></td>'
         f'<td class="c">{mark(status == "ok")}</td><td class="c">{mark(status == "fix", "fix")}</td>'
         f'<td class="c">{mark(status == "na")}</td><td>{note}</td></tr>'
     )
 
+
+OPEN = ("fix", "check")  # statuses that carry to the deficiency report
 
 TABLE_HEAD = (
     '<table class="tbl"><tr class="hd"><td style="width:.34in">No.</td><td>Item and standard</td>'
@@ -303,6 +324,14 @@ TABLE_HEAD = (
 def intro(data):
     util = set(data.get("utilities") or [])
     occ = data.get("occupancy", "")
+    how = (
+        "<b>How to read it.</b> <b>OK</b> meets the standard. <b>Fix</b> needs attention. <b>N/A</b> is not present "
+        "at this property. A shaded line with a priority letter is on the deficiency report at the front."
+        if filled_in(data) else
+        "<b>How to use it.</b> Sections 1 to 8 are the walk-through, outside first, then room by room. Sections 9 "
+        "and 10 are finished at the desk. Mark one box on every line. Anything marked <b>Fix</b> gets a note and a "
+        "priority, then carries to the deficiency report."
+    )
     return f"""
 <h1>{TITLE}</h1>
 <table class="form" style="margin-top:.04in">
@@ -318,9 +347,7 @@ def intro(data):
   <span>Beds / baths / sq ft: {val(data, "beds_baths_sqft", "1.35in")}</span>
 </div>
 <div class="key">
-  <div><b>How to use it.</b> Sections 1 to 8 are the walk-through, outside first, then room by room. Sections 9 and 10
-  are finished at the desk. Mark one box on every line. Anything marked <b>Fix</b> gets a note and a priority, then
-  carries to the deficiency report.</div>
+  <div>{how}</div>
   <div><b>A</b> {PRIORITY["A"]}<br><b>B</b> {PRIORITY["B"]}<br><b>C</b> {PRIORITY["C"]}</div>
 </div>
 """
@@ -343,16 +370,15 @@ def checklist_pages(data):
         pages.append(cur)
         cur, used = "", 0
 
-    for s, (name, where, items) in enumerate(SECTIONS, 1):
+    for s, name, where, items in kept(data):
         tag = "" if where == "walk" else ' <span class="art">· at the desk, before the listing goes live</span>'
         first = True
-        for i, (label, std) in enumerate(items, 1):
-            ref = f"{s}.{i}"
+        for ref, label, std in items:
             r = results.get(ref, {})
             need = row_pt(label, std, r.get("note", ""))
             if first:
                 # Keep a section whole when it fits on a fresh page; otherwise keep the heading with three rows.
-                rows = [row_pt(a, b, results.get(f"{s}.{k}", {}).get("note", "")) for k, (a, b) in enumerate(items, 1)]
+                rows = [row_pt(a, b, results.get(k, {}).get("note", "")) for k, a, b in items]
                 whole = H2_PT + HEAD_ROW_PT + sum(rows)
                 lead = whole if whole <= BODY_PT else H2_PT + HEAD_ROW_PT + sum(rows[:3])
             else:
@@ -375,13 +401,13 @@ def checklist_pages(data):
 
 
 def deficiencies(data):
-    """Fix items in checklist order within each priority, then anything listed under 'extra'."""
+    """Fix and check items in checklist order within each priority, then anything listed under 'extra'."""
     rows = []
-    for s, (name, _, items) in enumerate(SECTIONS, 1):
-        for i, (label, _) in enumerate(items, 1):
-            r = (data.get("items") or {}).get(f"{s}.{i}", {})
-            if r.get("status") == "fix":
-                rows.append({"ref": f"{s}.{i}", "area": f"{name}: {label}", **r})
+    for _, name, _, items in kept(data):
+        for ref, label, _ in items:
+            r = (data.get("items") or {}).get(ref, {})
+            if r.get("status") in OPEN:
+                rows.append({"ref": ref, "area": f"{name}: {label}", **r})
     for r in data.get("extra") or []:
         rows.append({"ref": "", "area": r.get("area", "Other"), **r})
     return sorted(rows, key=lambda r: r.get("priority") or "Z")
@@ -405,15 +431,18 @@ def report_row(r):
 
 def report_pages(data, filled):
     rows = deficiencies(data)
-    results = (data.get("items") or {}).values()
-    count = {k: sum(1 for r in results if r.get("status") == k) for k in ("ok", "fix", "na")}
+    shown = {ref for _, _, _, items in kept(data) for ref, _, _ in items}
+    results = [r for ref, r in (data.get("items") or {}).items() if ref in shown]
+    count = {k: sum(1 for r in results if r.get("status") == k) for k in ("ok", "fix", "na", "check")}
+    unverified = f' · <b>{count["check"]}</b> not verified' if count["check"] else ""
     by_pri = {p: sum(1 for r in rows if r.get("priority") == p) for p in PRIORITY}
     tally = (
         f'<p class="note">Checked: <b>{count["ok"]}</b> OK · <b>{count["fix"]}</b> to fix · <b>{count["na"]}</b> not '
-        f'applicable. Open items: <b>{by_pri["A"]}</b> priority A · <b>{by_pri["B"]}</b> priority B · '
+        f'applicable{unverified}. Open items: <b>{by_pri["A"]}</b> priority A · <b>{by_pri["B"]}</b> priority B · '
         f'<b>{by_pri["C"]}</b> priority C.</p>' if filled else ""
     )
     decision = data.get("decision", "")
+    labels = {**dict(DECISION), **({"conditional": data["decision_label"]} if data.get("decision_label") else {})}
     top = f"""
 <h1>{REPORT}</h1>
 <table class="form" style="margin-top:.04in">
@@ -424,7 +453,7 @@ def report_pages(data, filled):
       {field(data, "Target list date", "target_list_date", "2.2in")}</tr>
 </table>
 <h2>Listing decision</h2>
-<div class="opts">{"".join(f"<span>{mark(decision == k)} {label}</span>" for k, label in DECISION)}</div>
+<div class="opts">{"".join(f"<span>{mark(decision == k)} {esc(labels[k])}</span>" for k, _ in DECISION)}</div>
 {f'<p>{esc(data["summary"])}</p>' if data.get("summary") else ""}{tally}
 <div class="key"><div><b>A</b> {PRIORITY["A"]}</div><div><b>B</b> {PRIORITY["B"]}</div><div><b>C</b> {PRIORITY["C"]}</div></div>
 <h2>Items to address</h2>
@@ -463,7 +492,7 @@ needed. Repairs above the owner's approval threshold are not started without wri
 
 
 def document(data):
-    filled = bool(data.get("items") or data.get("extra"))
+    filled = filled_in(data)
     check = [(TITLE, p) for p in checklist_pages(data)]
     report = [(REPORT, p) for p in report_pages(data, filled)]
     pages = report + check if filled else check + report
