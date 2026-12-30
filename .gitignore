@@ -29,3 +29,6 @@ yarn-error.log*
 
 # vercel
 .vercel
+
+# client listing presentations (CMA data, decks, PDFs) stay out of this public repo
+/listing-presentations/

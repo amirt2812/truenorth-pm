@@ -1,0 +1,136 @@
+{
+  "_note": "Brand and offer constants for the seller presentation. Source of truth is the website repo: src/lib/site.ts (contact, licenses), src/lib/brokerage.ts (listing fee, marketing package), tailwind.config.ts (colors), src/app/layout.tsx (fonts). If those change, change this file to match.",
+  "sales_brand": "TrueNorth Brokerage Group",
+  "licensed_name": "TrueNorth Brokerage Group LLC",
+  "brokerage_license": "CQ1075599",
+  "broker": {
+    "name": "Alfredo Mirt",
+    "title": "Broker-Owner",
+    "license": "BK3589651",
+    "phone": "(352) 995-2355",
+    "email": "alfredo@truenorthpm.co",
+    "web": "truenorthpm.co/sell"
+  },
+  "service_area": "Spring Hill · Brooksville · Weeki Wachee · Hernando Beach · Timber Pines",
+  "listing_fee_pct": 2.5,
+  "colors": {
+    "navy": "0F2742",
+    "navy_900": "0A1B30",
+    "navy_600": "1B3859",
+    "navy_200": "AEC1D8",
+    "navy_100": "D6E0EC",
+    "navy_50": "EEF2F7",
+    "gold": "C29A4A",
+    "gold_light": "DBB76A",
+    "gold_dark": "80622B",
+    "gold_100": "F4E9CF",
+    "sand": "F6F1E7",
+    "sand_50": "FCFAF5",
+    "slate": "475569",
+    "slate_400": "94A3B8",
+    "slate_200": "E5EAF0",
+    "ink": "0F172A",
+    "white": "FFFFFF"
+  },
+  "fonts": {
+    "display": "Fraunces",
+    "body": "Plus Jakarta Sans"
+  },
+  "why_truenorth": {
+    "title": "One listing fee. The marketing others charge extra for",
+    "lede": "The same package on every listing, whatever the price.",
+    "fee_headline": "2.5%",
+    "fee_caption": "listing fee, paid at closing",
+    "fee_points": [
+      "Nothing up front. Photography, video, floor plan, flyers, signage and open houses are carried by us.",
+      "No sale, no commission. The agreement has a defined term.",
+      "Buyer-agent compensation is a separate choice you make, and we show how each option changes your net.",
+      "We work sales and rentals across Hernando County. If renting beats selling this year, we will say so."
+    ],
+    "included": [
+      [
+        "Professional photography",
+        "Full interior and exterior shoot, professionally edited."
+      ],
+      [
+        "Aerial photos and video",
+        "Drone coverage of the lot, roofline and setting."
+      ],
+      [
+        "Edited listing video",
+        "A real walkthrough, cut for the listing and for social."
+      ],
+      [
+        "Measured floor plan",
+        "Buyers read the layout before they drive out."
+      ],
+      [
+        "Print brochures and flyers",
+        "Designed and printed for the sign box and open house."
+      ],
+      [
+        "Hosted open houses",
+        "Advertised, hosted by a licensee, every visitor followed up."
+      ],
+      [
+        "Syndication everywhere",
+        "MLS to Zillow, Realtor.com, Redfin, Homes.com and more."
+      ],
+      [
+        "Sign, lockbox, showings",
+        "Electronic lockbox that logs entries. We do the scheduling."
+      ],
+      [
+        "Weekly seller report",
+        "Views, saves, showings and feedback, every week."
+      ]
+    ]
+  },
+  "process": [
+    [
+      "Pricing conversation",
+      "We walk the home, review the comparable sales, and agree on a range, including the number we would not go above."
+    ],
+    [
+      "Prep and shoot",
+      "A punch list of what actually returns money, then the full shoot: interior, exterior, aerial, video, floor plan."
+    ],
+    [
+      "Go live everywhere",
+      "MLS first, feeding Zillow, Realtor.com, Redfin and the rest, with our copy and photo order. Then social and print."
+    ],
+    [
+      "Showings and open houses",
+      "Electronic lockbox, logged entries, hosted open houses, and feedback chased down and sent to you."
+    ],
+    [
+      "Weekly numbers",
+      "Views, saves, showings and feedback every week. If the market says the price is wrong, you hear it early."
+    ],
+    [
+      "Offer, contract, close",
+      "Every offer presented with its real net to you, then inspections, appraisal, title and the closing table."
+    ]
+  ],
+  "next_steps": [
+    [
+      "Agree on the price",
+      "Review this analysis together and settle on the list price and the plan behind it."
+    ],
+    [
+      "Sign the listing agreement",
+      "A defined term, the 2.5% listing fee, and your choices on buyer-agent compensation in writing."
+    ],
+    [
+      "Prep, shoot and go live",
+      "Punch list, full media shoot, then live on the MLS and everywhere buyers look."
+    ]
+  ],
+  "disclosures": {
+    "license": "TrueNorth Brokerage Group LLC, a Florida licensed real estate brokerage, License No. CQ1075599. Broker: Alfredo Mirt, License No. BK3589651.",
+    "cma": "This comparative market analysis is an opinion of likely selling price prepared by a real estate licensee for a prospective listing. It is not an appraisal and may not be used as one.",
+    "commission": "Real estate commissions are not set by law and are fully negotiable between a client and a brokerage.",
+    "net": "Net proceeds are estimates for discussion only. Actual figures come from the closing agent's settlement statement.",
+    "eho": "Equal Housing Opportunity."
+  }
+}
